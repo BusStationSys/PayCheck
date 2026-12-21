@@ -41,7 +41,7 @@
         {
             if (request.Username != this._authentication.Username ||
                 request.Password != this._authentication.Password)
-                return BadRequest(
+                return Unauthorized(
                     "Username ou Password inválidos!");
 
             string jwtString = await this.GerarJwt(

@@ -119,11 +119,15 @@ builder.Services.AddAuthentication(options =>
     jwtBearerOption.SaveToken = true;
     jwtBearerOption.TokenValidationParameters = new TokenValidationParameters
     {
+        ClockSkew = TimeSpan.FromMinutes(30),
         ValidateIssuerSigningKey = true,
         IssuerSigningKey = new SymmetricSecurityKey(
             key),
+        RequireExpirationTime = true,
+        RequireSignedTokens = true,
         ValidateIssuer = true,
         ValidateAudience = true,
+        ValidateLifetime = true,
         ValidAudience = appSettingsAuthentication.Audience,
         ValidIssuer = appSettingsAuthentication.Issuer,
     };

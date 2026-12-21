@@ -40,9 +40,11 @@
         [AllowAnonymous]
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status200OK)]
-        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status429TooManyRequests)]
         public async Task<IActionResult> AuthenticateAsync([FromBody] LoginRequest loginRequest)
         {
+            string detail = $"Username ou Password inválidos para a credencial {loginRequest.CpfEmailUsername}!";
+
             var data = await Task.FromResult(
                 this._service.GetByUsername(
                     loginRequest.CpfEmailUsername).FirstOrDefault());
@@ -52,7 +54,7 @@
                     new ProblemDetails
                     {
                         Title = "Unauthorized",
-                        Detail = $"Usuário não encontrado para a credencial {loginRequest.CpfEmailUsername}!",
+                        Detail = detail,
                     });
 
             data = await Task.FromResult(
@@ -65,7 +67,7 @@
                     new ProblemDetails
                     {
                         Title = "Unauthorized",
-                        Detail = $"A Senha não confere para o Usuário com a credencial {loginRequest.CpfEmailUsername}!",
+                        Detail = detail,
                     });
 
             return Ok(
